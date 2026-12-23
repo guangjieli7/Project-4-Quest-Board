@@ -1,4 +1,4 @@
-import type { Database } from "../types/database.types.ts";
+import type { Database } from "../types/database.types.js";
 import { createClient } from "@supabase/supabase-js"
  
 const url = process.env.SUPABASE_URL;

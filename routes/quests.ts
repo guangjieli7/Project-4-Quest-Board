@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { supabase } from "../data/supabase";
+import { supabase } from "../data/supabase.js";
 
 const router = Router()
 
