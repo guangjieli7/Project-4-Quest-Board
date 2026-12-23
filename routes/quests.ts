@@ -49,21 +49,59 @@ router.post("/", async(req, res) => {
 router.patch("/:id", async(req, res) => {
  const {title, status, reward, difficulty} = req.body ?? {};
  let changes: { title?: string; status?: string; reward?: string; difficulty?: string } = {}
- if (title != undefined) changes.title = title.trim();
- if (status != undefined) changes.status = status.trim();
- if (reward != undefined) changes.reward = reward.trim();
- if (difficulty != undefined) changes.difficulty = difficulty.trim();
+ if(title !== undefined){
+  if(typeof title !== "string" || !title.trim()){
+   return res.status(400).json({error: "Title must be a non-empty string"})
+  }
+  changes.title = title.trim();
+ }
+ if(status !== undefined){
+  if(typeof status !== "string" || !status.trim()){
+   return res.status(400).json({error: "Status must be a non-empty string"})
+  }
+  changes.status = status.trim();
+ }
+ if(reward !== undefined){
+  if(typeof reward !== "string" || !reward.trim()){
+   return res.status(400).json({error: "Reward must be a non-empty string"})
+  }
+  changes.reward = reward.trim();
+ }
+ if(difficulty !== undefined){
+  if(typeof difficulty !== "string" || !difficulty.trim()){
+   return res.status(400).json({error: "Difficulty must be a non-empty string"})
+  }
+  changes.difficulty = difficulty.trim();
+ }
+ if (Object.keys(changes).length === 0) {
+  return res.status(400).json({error: "At least one field is required"});
+}
+
  const {data, error} = await supabase
  .from("quests")
  .update(changes)
  .eq("id", req.params.id)
  .select()
- .single();
+ .maybeSingle();
 
- if(error) throw new Error('Failed to update quest: ${error.message}');
+ if(error) throw new Error(`Failed to update quest: ${error.message}`);
  if(!data) return res.status(404).json({error: "Quest not found"});
 
  return res.json(data)
+})
+
+router.delete("/:id", async (req, res) => {
+ const{data, error} = await supabase
+  .from("quests")
+  .delete()
+  .eq("id", req.params.id)
+  .select("id")
+  .maybeSingle();
+  
+  if(error) throw new Error(`Failed to delete quest: ${error.message}`);
+  if(!data) return res.status(404).json({error: "Quest not found"});
+
+  return res.json({message: "Quest deleted", id: data.id})
 })
 
 export default router;
