@@ -5,7 +5,7 @@ const router = Router()
 
 router.get("/", async(req, res) => {
  const{data, error} = await supabase.from("quests").select("*");
- if(error) { };
+ if(error) throw new Error(`Failed to fetch quests: ${error.message}`);
  res.json(data);
 })
 
@@ -21,7 +21,7 @@ router.post("/", async(req, res) => {
   .select()
   .single();
 
-  if(error) { };
+  if(error) throw new Error(`Failed to create quest: ${error.message}`);
 
  return res.status(201).json(data);
 })
