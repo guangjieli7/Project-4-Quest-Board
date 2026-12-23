@@ -111,7 +111,7 @@ router.delete("/:id", async (req, res) => {
   if(error) throw new Error(`Failed to delete quest: ${error.message}`);
   if(!data) return res.status(404).json({error: "Quest not found"});
 
-  return res.json({message: "Quest deleted", id: data.id})
+  return res.status(204).send()
 })
 
 export default router;

@@ -6,6 +6,8 @@ Made using Express, Typescript, and Supabase.
 
 Live API: https://project-4-quest-board.vercel.app
 
+Note: This API is hosted on Vercel's free tier and may require time to wake up after a period of inactivity.
+
 To run locally: (Node.js and npm required)
 
 npm install
@@ -13,7 +15,6 @@ npm install
 Create .env based on .env-example and fill in Supabase URL and secret key
 
 npm run dev
-
 
 Endpoints:
 
@@ -38,6 +39,5 @@ Updates one or more fields (title, status, reward, difficulty) of a quest by its
 `DELETE /api/quests/:id`
 
 Deletes a quest by its id.
-
 
 Invalid requests return 400, missing routes or quests return 404, and server errors return 500.
