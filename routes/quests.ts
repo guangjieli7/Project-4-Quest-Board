@@ -4,9 +4,19 @@ import { supabase } from "../data/supabase";
 const router = Router()
 
 router.get("/", async(req, res) => {
- const{data, error} = await supabase
+ const status = req.query.status;
+ let query = supabase
   .from("quests")
   .select("*");
+ 
+ if(status !== undefined){
+  if(typeof status !== "string" || !status.trim()){
+   return res.status(400).json({error: "Status must be a non-empty string"})
+  }
+  query = query.eq("status", status.trim())
+ }
+
+ const{data, error} = await query
 
  if(error) throw new Error(`Failed to fetch quests: ${error.message}`);
 
